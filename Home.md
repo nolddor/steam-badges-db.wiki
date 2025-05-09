@@ -2,11 +2,11 @@ This document provides an overview of the data files produced and maintained by 
 
 ## File Overview
 Steam Badges DB maintains three different JSON file formats to accommodate different use cases:
-| File  | Description | Content | Structure | Relative Size |
+| File  | Description | Structure | Relative Size |
 | ------------- | ------------- | ------------- | -------------| ------------- |
-| badges.json  | Complete, human-readable data  | Full JSON with formatting  | `{ appid: { name, size } }` | 100% (Base size)  |
-| badges.min.json  | Complete data, but minified  | Full JSON  without whitespaces  | `{appid:{name,size}}` | ~70-80% of badges.json  |
-| badges.slim.json  | Lightweight version  | Only appid and size values  | `{ appid: size }` | ~30-40% of badges.json  |
+| badges.json  | Complete, human-readable data  | `{ appid: { name, size } }` | 100% (Base size)  |
+| badges.min.json  | Complete data, but minified   `{appid:{name,size}}` | ~70-80% of badges.json  |
+| badges.slim.json  | Lightweight version  | `{ appid: size }` | ~30-40% of badges.json  |
 
 All three files are updated simultaneously during the hourly refresh cycle and are publicly accessible through GitHub's raw file URLs below:
 - badges.json ( https://github.com/nolddor/steam-badges-db/raw/main/data/badges.json )

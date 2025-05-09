@@ -30,6 +30,23 @@ flowchart TD
 ```
 
 ## File Contents
+### badges.slim.json
+This is a simplified version that only contains the application IDs and their corresponding badge sizes, without the application names. The structure maps Steam application IDs directly to badge sizes.
+
+Example snippet:
+```
+{"220":8,"300":6,"440":9}
+```
+The `badges.slim.json` file is significantly smaller than the other formats, making it ideal for applications that only need to know the number of cards in each set but don't need the application names.
+
+### badges.min.json
+This is a minified version of `badges.json` with the same data structure but with all unnecessary whitespace removed. The content is identical to `badges.json`, but the file size is smaller, making it more efficient for production use.
+
+Example snippet:
+```
+{"220":{"name":"Half-Life 2","size":8},"300":{"name":"Day of Defeat: Source","size":6},"440":{"name":"Team Fortress 2","size":9}}
+```
+
 ### badges.json
 This is the complete, human-readable JSON file containing all badge information. Each entry consists of a Steam application ID (appid) mapped to an object containing the application name and badge size.
 
@@ -50,20 +67,3 @@ Example snippet:
     }
 }
 ```
-
-### badges.min.json
-This is a minified version of `badges.json` with the same data structure but with all unnecessary whitespace removed. The content is identical to `badges.json`, but the file size is smaller, making it more efficient for production use.
-
-Example snippet:
-```
-{"220":{"name":"Half-Life 2","size":8},"300":{"name":"Day of Defeat: Source","size":6},"440":{"name":"Team Fortress 2","size":9}}
-```
-
-### badges.slim.json
-This is a simplified version that only contains the application IDs and their corresponding badge sizes, without the application names. The structure maps Steam application IDs directly to badge sizes.
-
-Example snippet:
-```
-{"220":8,"300":6,"440":9}
-```
-The `badges.slim.json` file is significantly smaller than the other formats, making it ideal for applications that only need to know the number of cards in each set but don't need the application names.

@@ -4,20 +4,21 @@ This document provides an overview of the data files produced and maintained by 
 Steam Badges DB maintains three different JSON file formats to accommodate different use cases:
 | File  | Description | Structure | Relative Size |
 | ------------- | ------------- | ------------- | -------------|
-| badges.json  | Complete, human-readable data  | `{ appid: { name, size } }` | 100% (Base size)  |
-| badges.min.json  | Complete data, but minified |   `{appid:{name,size}}` | ~70-80% of badges.json  |
 | badges.slim.json  | Lightweight version  | `{ appid: size }` | ~30-40% of badges.json  |
+| badges.min.json  | Complete data, but minified |   `{appid:{name,size}}` | ~70-80% of badges.json  |
+| badges.json  | Complete, human-readable data  | `{ appid: { name, size } }` | 100% (Base size)  |
+
 
 All three files are updated simultaneously during the hourly refresh cycle and are publicly accessible through GitHub's raw file URLs below:
-- **badges.json** ( https://github.com/nolddor/steam-badges-db/raw/main/data/badges.json )
-- **badges.min.json** ( https://github.com/nolddor/steam-badges-db/raw/main/data/badges.min.json )
 - **badges.slim.json** ( https://github.com/nolddor/steam-badges-db/raw/main/data/badges.slim.json )
+- **badges.min.json** ( https://github.com/nolddor/steam-badges-db/raw/main/data/badges.min.json )
+- **badges.json** ( https://github.com/nolddor/steam-badges-db/raw/main/data/badges.json )
 
 ## Which File Should I Use?
 
-- Use `badges.json` during development or when readability is important. The formatted structure makes it easier to read and debug.
-- Use `badges.min.json` in production environments when you need the full data including application names.
 - Use `badges.slim.json` when you only need to know the badge sizes and want to minimize data transfer, ideal for high-performance applications.
+- Use `badges.min.json` in production environments when you need the full data including application names.
+- Use `badges.json` during development or when readability is important. The formatted structure makes it easier to read and debug.
 
 ```mermaid
 flowchart TD

@@ -67,3 +67,112 @@ Example snippet:
     }
 }
 ```
+
+## Update Process
+The data files are automatically updated hourly. This ensures the files always contain up-to-date information about Steam trading card badges.
+
+Data Update Flow Diagram:
+```mermaid
+sequenceDiagram
+    participant CICD as "CI/CD"
+    participant IndexJS as "index.js"
+    participant Scrapper as "Scrapper.js"
+    participant JSONStorage as "JSONStorage.js"
+    participant DataFiles as "Data Folder"
+
+    CICD ->> IndexJS: "Trigger hourly update"
+    IndexJS ->> Scrapper: "getBadges()"
+    Scrapper -->> IndexJS: "Return badge data"
+    IndexJS -->> IndexJS: "Process data"
+    
+    IndexJS ->> JSONStorage: "Process json data"
+    JSONStorage ->> DataFiles: "Create/Update badges.json file"
+    
+    IndexJS ->> JSONStorage: "Process json data"
+    JSONStorage ->> DataFiles: "Create/Update badges.min.json"
+    
+    IndexJS ->> JSONStorage: "Process json data"
+    JSONStorage ->> DataFiles: "Create/Update badges.slim.json"
+    
+    CICD ->> CICD: "Commit changes"
+```    
+
+## Accesing the Data
+
+_Steam Badges DB_ data is widely available and can be retrieved on a great variety of ways, from your terminal to your custom crafted scripts. See examples about most common use cases below:
+
+#### CLI
+```
+curl -L https://github.com/nolddor/steam-badges-db/raw/main/data/badges.min.json
+```
+
+### Node.js
+```
+const axios = require('axios');
+
+axios.get('https://github.com/nolddor/steam-badges-db/raw/main/data/badges.min.json')
+    .then(function (response) {
+        const badgesdb = response.data;
+        // Your code goes here
+    });
+```
+
+### Java
+```
+import kong.unirest.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String url = "https://github.com/nolddor/steam-badges-db/raw/main/data/badges.min.json";
+	HttpResponse<JsonNode> response = Unirest.get(url).asJson();
+	JsonNode badgesdb = response.getBody();
+	// Your code goes here
+    }
+}
+```
+
+### C#
+```
+using System;
+using System.Net.Http;
+using System.Threading.Tasks;
+using System.Text.Json;
+using System.Collections.Generic;
+					
+public class Program
+{
+	public class SteamBadge
+	{
+	        public int size { get; set; }
+		public string name { get; set; }
+	}
+	
+	public static async Task Main()
+	{
+		Uri endpoint = new Uri("https://github.com/nolddor/steam-badges-db/raw/main/data/badges.min.json");
+		HttpClient client = new();		
+		string jsonAsString = await client.GetStringAsync(endpoint);
+		Dictionary<string, SteamBadge> badgesdb = JsonSerializer.Deserialize<Dictionary<string, SteamBadge>>(jsonAsString);
+		// Your code goes here
+	}
+}
+```
+
+### Python
+```
+import requests
+
+response = requests.get("https://github.com/nolddor/steam-badges-db/raw/main/data/badges.min.json")
+badgesdb = response.json()
+// Your code goes here
+```
+
+### Ruby
+```
+require 'httparty'
+
+url = 'https://github.com/nolddor/steam-badges-db/raw/main/data/badges.min.json'
+response = HTTParty.get(url, format: :json)
+badgesdb = response.parsed_response
+// Your code goes here
+```

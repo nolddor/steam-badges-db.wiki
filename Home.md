@@ -9,9 +9,9 @@ Steam Badges DB maintains three different JSON file formats to accommodate diffe
 | badges.slim.json  | Lightweight version  | `{ appid: size }` | ~30-40% of badges.json  |
 
 All three files are updated simultaneously during the hourly refresh cycle and are publicly accessible through GitHub's raw file URLs below:
-- badges.json ( https://github.com/nolddor/steam-badges-db/raw/main/data/badges.json )
-- badges.min.json ( https://github.com/nolddor/steam-badges-db/raw/main/data/badges.min.json )
-- badges.slim.json ( https://github.com/nolddor/steam-badges-db/raw/main/data/badges.slim.json )
+- **badges.json** ( https://github.com/nolddor/steam-badges-db/raw/main/data/badges.json )
+- **badges.min.json** ( https://github.com/nolddor/steam-badges-db/raw/main/data/badges.min.json )
+- **badges.slim.json** ( https://github.com/nolddor/steam-badges-db/raw/main/data/badges.slim.json )
 
 ## Which File Should I Use?
 
